@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Hotel - Booking Kamar</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --text: #172033;
+      --muted: #6b7280;
+      --primary: #2456d6;
+      --primary-dark: #193f9f;
+      --gold: #f5c542;
+      --line: #e5e7eb;
+      --card: #ffffff;
+      --shadow: 0 22px 70px rgba(22, 33, 62, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(36, 86, 214, 0.18), transparent 34rem),
+        linear-gradient(135deg, #fbfdff 0%, var(--bg) 55%, #eef4ff 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 18, 48, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.86);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .nav-links a:hover, .nav-links .admin-link {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 112px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: #eef4ff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 18px 0 14px;
+      max-width: 720px;
+      font-size: clamp(38px, 7vw, 78px);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .primary-btn, .secondary-btn, .book-btn, .ghost-btn {
+      border: 0;
+      border-radius: 16px;
+      font-weight: 900;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .primary-btn, .book-btn {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 18px 32px rgba(36, 86, 214, 0.28);
+    }
+
+    .primary-btn { padding: 15px 20px; }
+    .book-btn { width: 100%; padding: 13px 18px; }
+    .secondary-btn, .ghost-btn { color: var(--primary); background: #eef4ff; }
+    .secondary-btn { padding: 15px 20px; }
+    .ghost-btn { padding: 13px 18px; }
+    .primary-btn:hover, .secondary-btn:hover, .book-btn:hover, .ghost-btn:hover { transform: translateY(-2px); }
+
+    .hero-card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      border-radius: 34px;
+      background: rgba(255,255,255,0.78);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.24 / 1;
+      object-fit: cover;
+    }
+
+    .hero-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .mini-stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat strong { display: block; font-size: 23px; line-height: 1; }
+    .mini-stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
+
+    .section { padding: 78px 0; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      margin: 12px 0 0;
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .section-header p { max-width: 480px; color: var(--muted); line-height: 1.7; margin: 0; }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .room-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      box-shadow: 0 16px 46px rgba(22, 33, 62, 0.09);
+    }
+
+    .room-card img {
+      display: block;
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+    }
+
+    .room-body { padding: 22px; }
+
+    .room-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .room-top h3 { margin: 0; font-size: 24px; letter-spacing: -0.04em; }
+
+    .price {
+      display: inline-flex;
+      white-space: nowrap;
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: #7c4a03;
+      background: #fff4d6;
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .room-body p { margin: 0 0 16px; color: var(--muted); line-height: 1.65; }
+
+    .facilities {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .facilities span {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #f3f6fb;
+      color: #394150;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .booking-section {
+      border-radius: 34px;
+      padding: 34px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(8, 18, 48, 0.96), rgba(24, 54, 130, 0.93));
+      box-shadow: var(--shadow);
+    }
+
+    .booking-section h2 {
+      margin: 12px 0 10px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .booking-section p { margin: 0; max-width: 660px; color: rgba(255,255,255,0.76); line-height: 1.7; }
+
+    .modal {
+      width: min(960px, calc(100% - 26px));
+      border: 0;
+      padding: 0;
+      border-radius: var(--radius-xl);
+      background: transparent;
+    }
+
+    .modal::backdrop { background: rgba(8, 16, 38, 0.58); backdrop-filter: blur(4px); }
+
+    .modal-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-preview { min-height: 100%; background: #111827; color: #fff; }
+    .booking-preview img { display: block; width: 100%; height: 335px; object-fit: cover; }
+    .preview-info { padding: 24px; }
+    .preview-info h3 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.05em; }
+    .preview-info p { margin: 0; color: rgba(255,255,255,0.72); line-height: 1.65; }
+
+    .summary-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 20px;
+      color: #172033;
+      background: #fff;
+    }
+
+    .summary-box div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .summary-box div:last-child { border-bottom: 0; font-size: 18px; font-weight: 950; }
+
+    .booking-form-wrap {
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 30px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #4b5563;
+      background: #f3f6fb;
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .booking-form-wrap h3 { margin: 10px 0 8px; padding-right: 38px; font-size: 28px; letter-spacing: -0.04em; }
+    .booking-form-wrap > p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    label { display: grid; gap: 8px; color: #374151; font-size: 14px; font-weight: 850; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d7dce8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border 140ms ease, box-shadow 140ms ease;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: rgba(36, 86, 214, 0.72); box-shadow: 0 0 0 4px rgba(36, 86, 214, 0.12); }
+    .full-label { margin-top: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      max-width: 360px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      color: #fff;
+      background: #172033;
+      box-shadow: var(--shadow);
+      font-weight: 850;
+      transition: 180ms ease;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+    footer { padding: 28px 0; color: rgba(255,255,255,0.76); background: #081230; text-align: center; }
+
+    @media (max-width: 940px) {
+      .hero-grid, .room-grid, .modal-card { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .section-header { display: block; }
+    }
+
+    @media (max-width: 650px) {
+      .nav-inner, .hero-actions, .modal-actions { align-items: stretch; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .hero-mini, .form-grid { grid-template-columns: 1fr; }
+      .booking-section, .booking-form-wrap { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <img src="assets/img/logo.png" alt="Logo Luxury Hotel" />
+        <span>Grand Luxury Hotel</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#booking">Booking</a>
+        <a href="index.html" class="admin-link">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Hotel Booking Website</span>
+          <h1>Temukan kenyamanan terbaik dalam setiap reservasi kamar.</h1>
+          <p>
+            Jelajahi berbagai pilihan kamar dengan tampilan visual berkualitas tinggi, lalu lakukan pemesanan dengan proses yang cepat dan efisien.
+            Dirancang untuk menghadirkan pengalaman menginap yang berkelas.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#rooms">Lihat Kamar</a>
+            <a class="secondary-btn" href="#booking">Cara Booking</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/img/booking-hero.jpg" alt="Foto area hotel dan kolam renang" />
+          <div class="hero-mini">
+            <div class="mini-stat"><strong>3</strong><span>Tipe kamar</span></div>
+            <div class="mini-stat"><strong>24 Jam</strong><span>Reservasi</span></div>
+            <div class="mini-stat"><strong>Local</strong><span>Data booking</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Our Rooms</span>
+            <h2>Pilih kamar favoritmu</h2>
+          </div>
+          <p>
+            Setiap kartu kamar memakai foto realistis. Saat tombol pesan diklik, foto kamar akan ikut tampil di form pemesanan.
+          </p>
+        </div>
+        <div class="room-grid" id="roomGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container booking-section">
+        <span class="eyebrow">Booking Flow</span>
+        <h2>Cara memesan kamar</h2>
+        <p>
+          Klik tombol <strong>Pesan Kamar</strong> pada salah satu tipe kamar. Setelah itu, form booking akan terbuka
+          lengkap dengan gambar kamar, rincian harga, tanggal check-in, tanggal check-out, dan total estimasi biaya.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="bookingModal">
+    <div class="modal-card">
+      <button type="button" class="close-btn" id="closeBookingBtn" aria-label="Tutup form booking">×</button>
+      <aside class="booking-preview">
+        <img id="bookingImage" src="assets/img/standard-room.jpg" alt="Gambar kamar yang dipilih" />
+        <div class="preview-info">
+          <h3 id="previewRoomName">Standard Room</h3>
+          <p id="previewRoomDesc">Kamar nyaman dengan desain modern.</p>
+          <div class="summary-box">
+            <div><span>Harga per malam</span><strong id="summaryPrice">Rp0</strong></div>
+            <div><span>Jumlah malam</span><strong id="summaryNights">1 malam</strong></div>
+            <div><span>Total estimasi</span><strong id="summaryTotal">Rp0</strong></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="booking-form-wrap">
+        <span class="eyebrow">Form Pemesanan</span>
+        <h3>Data Pemesan Hotel</h3>
+        <p>Lengkapi data berikut untuk membuat pesanan kamar hotel.</p>
+        <form id="bookingForm">
+          <input type="hidden" id="selectedRoomId" />
+          <div class="form-grid">
+            <label>Nama Pemesan
+              <input type="text" id="guestName" placeholder="Masukkan nama lengkap" required />
+            </label>
+            <label>Nomor HP
+              <input type="tel" id="guestPhone" placeholder="Contoh: 08123456789" required />
+            </label>
+            <label>Email
+              <input type="email" id="guestEmail" placeholder="nama@email.com" required />
+            </label>
+            <label>Jumlah Tamu
+              <input type="number" id="guestCount" min="1" max="8" value="2" required />
+            </label>
+            <label>Check-in
+              <input type="date" id="checkIn" required />
+            </label>
+            <label>Check-out
+              <input type="date" id="checkOut" required />
+            </label>
+          </div>
+          <label class="full-label">Catatan Tambahan
+            <textarea id="guestNote" rows="4" placeholder="Contoh: request kamar non-smoking, late check-in, atau extra bed."></textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn" id="resetBookingBtn">Reset</button>
+            <button type="submit" class="primary-btn">Simpan Pesanan</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer><div class="container">© 2026 Luxury Hotel • Website Pemesanan Kamar</div></footer>
+
+  <script>
+    const BOOKING_STORAGE_KEY = "hotel-booking-orders-v1";
+    const rooms = [
+      { id: "standard", name: "Standard Room", price: 450000, image: "assets/img/standard-room.jpg", description: "Kamar nyaman dengan desain modern, cocok untuk perjalanan singkat atau kebutuhan bisnis.", facilities: ["Wi-Fi", "AC", "TV", "Breakfast"] },
+      { id: "deluxe", name: "Deluxe Room", price: 850000, image: "assets/img/deluxe-room.jpg", description: "Kamar lebih luas dengan suasana premium, area kerja, dan pemandangan taman.", facilities: ["Wi-Fi", "AC", "Mini Bar", "Work Desk"] },
+      { id: "suite", name: "Suite Room", price: 1750000, image: "assets/img/suite-room.jpg", description: "Kamar mewah dengan balkon, bathtub, safe box, dan pemandangan laut yang elegan.", facilities: ["Wi-Fi", "Bathtub", "Balcony", "Safe Box"] }
+    ];
+
+    const roomGrid = document.getElementById("roomGrid");
+    const bookingModal = document.getElementById("bookingModal");
+    const bookingForm = document.getElementById("bookingForm");
+    const toast = document.getElementById("toast");
+    const selectedRoomId = document.getElementById("selectedRoomId");
+    const bookingImage = document.getElementById("bookingImage");
+    const previewRoomName = document.getElementById("previewRoomName");
+    const previewRoomDesc = document.getElementById("previewRoomDesc");
+    const summaryPrice = document.getElementById("summaryPrice");
+    const summaryNights = document.getElementById("summaryNights");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const checkIn = document.getElementById("checkIn");
+    const checkOut = document.getElementById("checkOut");
+
+    renderRooms();
+    setDefaultDates();
+
+    document.getElementById("closeBookingBtn").addEventListener("click", () => bookingModal.close());
+    document.getElementById("resetBookingBtn").addEventListener("click", resetBookingForm);
+    checkIn.addEventListener("change", updateSummary);
+    checkOut.addEventListener("change", updateSummary);
+    bookingForm.addEventListener("submit", saveBooking);
+
+    function renderRooms() {
+      roomGrid.innerHTML = rooms.map((room) => `
+        <article class="room-card">
+          <img src="${room.image}" alt="Gambar ${room.name}" />
+          <div class="room-body">
+            <div class="room-top">
+              <h3>${room.name}</h3>
+              <span class="price">${formatRupiah(room.price)} / malam</span>
+            </div>
+            <p>${room.description}</p>
+            <div class="facilities">${room.facilities.map((item) => `<span>${item}</span>`).join("")}</div>
+            <button class="book-btn" type="button" data-room-id="${room.id}">Pesan Kamar</button>
+          </div>
+        </article>
+      `).join("");
+
+      roomGrid.querySelectorAll("button[data-room-id]").forEach((button) => {
+        button.addEventListener("click", () => openBooking(button.dataset.roomId));
+      });
+    }
+
+    function openBooking(roomId) {
+      const room = rooms.find((item) => item.id === roomId) || rooms[0];
+      selectedRoomId.value = room.id;
+      bookingImage.src = room.image;
+      bookingImage.alt = `Gambar ${room.name}`;
+      previewRoomName.textContent = room.name;
+      previewRoomDesc.textContent = room.description;
+      updateSummary();
+      bookingModal.showModal();
+    }
+
+    function saveBooking(event) {
+      event.preventDefault();
+      const room = rooms.find((item) => item.id === selectedRoomId.value) || rooms[0];
+      const nights = countNights();
+      if (nights < 1) {
+        showToast("Tanggal check-out harus setelah tanggal check-in.");
+        return;
+      }
+
+      const order = {
+        id: crypto.randomUUID(),
+        roomId: room.id,
+        roomName: room.name,
+        roomImage: room.image,
+        pricePerNight: room.price,
+        nights,
+        total: room.price * nights,
+        guestName: document.getElementById("guestName").value.trim(),
+        guestPhone: document.getElementById("guestPhone").value.trim(),
+        guestEmail: document.getElementById("guestEmail").value.trim(),
+        guestCount: Number(document.getElementById("guestCount").value),
+        checkIn: checkIn.value,
+        checkOut: checkOut.value,
+        note: document.getElementById("guestNote").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const orders = JSON.parse(localStorage.getItem(BOOKING_STORAGE_KEY) || "[]");
+      orders.unshift(order);
+      localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(orders));
+      showToast(`Pesanan ${room.name} berhasil disimpan. Total: ${formatRupiah(order.total)}.`);
+      bookingModal.close();
+      resetBookingForm();
+    }
+
+    function resetBookingForm() {
+      bookingForm.reset();
+      setDefaultDates();
+      selectedRoomId.value = selectedRoomId.value || rooms[0].id;
+      updateSummary();
+    }
+
+    function setDefaultDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      checkIn.value = toDateInput(today);
+      checkOut.value = toDateInput(tomorrow);
+      checkIn.min = toDateInput(today);
+      checkOut.min = toDateInput(tomorrow);
+    }
+
+    function updateSummary() {
+      const room = rooms.find((item) => item.id === selectedRoomId.value) || rooms[0];
+      const nights = Math.max(countNights(), 1);
+      summaryPrice.textContent = formatRupiah(room.price);
+      summaryNights.textContent = `${nights} malam`;
+      summaryTotal.textContent = formatRupiah(room.price * nights);
+      if (checkIn.value) {
+        const minCheckout = new Date(checkIn.value);
+        minCheckout.setDate(minCheckout.getDate() + 1);
+        checkOut.min = toDateInput(minCheckout);
+      }
+    }
+
+    function countNights() {
+      if (!checkIn.value || !checkOut.value) return 1;
+      const start = new Date(checkIn.value);
+      const end = new Date(checkOut.value);
+      return Math.round((end - start) / (1000 * 60 * 60 * 24));
+    }
+
+    function toDateInput(date) { return date.toISOString().slice(0, 10); }
+
+    function formatRupiah(value) {
+      return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timeout);
+      showToast.timeout = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>

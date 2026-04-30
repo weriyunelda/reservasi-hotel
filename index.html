@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Grand Luxury Hotel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="d-flex align-items-center mb-4">
+          <img src="assets/img/logo.png" alt="Logo" width="40" class="me-2">
+        </div>
+        <div>
+          <h1>Grand Luxury Hotel</h1>
+          <p>Room Management</p>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Menu utama">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#room-list" class="nav-link">Daftar Kamar</a>
+        <a href="#room-form" class="nav-link">Form Kamar</a>
+        <a href="landing-page.html" class="nav-link">Halaman Booking</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero" id="dashboard">
+        <div>
+          <span class="eyebrow">Grand Luxury Hotel</span>
+          <h2>Operational Management System</h2>
+          <p>Platform manajemen kamar terpadu yang dirancang untuk meningkatkan efisiensi operasional, 
+memastikan kenyamanan tamu, dan menjaga standar pelayanan hotel berbintang.</p>
+        </div>
+        <div class="hero-actions-admin">
+          <a class="ghost-btn" href="landing-page.html">Lihat Halaman Booking</a>
+          <button class="primary-btn" id="openAddBtn">+ Tambah Kamar</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Ringkasan kamar">
+        <article class="stat-card">
+          <span>Total Kamar</span>
+          <strong id="totalRooms">3</strong>
+        </article>
+        <article class="stat-card success">
+          <span>Available</span>
+          <strong id="availableRooms">1</strong>
+        </article>
+        <article class="stat-card warning">
+          <span>Occupied</span>
+          <strong id="occupiedRooms">1</strong>
+        </article>
+        <article class="stat-card danger">
+          <span>Maintenance</span>
+          <strong id="maintenanceRooms">1</strong>
+        </article>
+      </section>
+
+      <section class="panel" id="room-list">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Halaman List</span>
+            <h3>Daftar Kamar Hotel</h3>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Cari no. kamar / tipe..." />
+            <select id="statusFilter" aria-label="Filter status kamar">
+              <option value="All">Semua Status</option>
+              <option value="Available">Available</option>
+              <option value="Occupied">Occupied</option>
+              <option value="Under Maintenance">Under Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Kamar</th>
+                <th>Tipe Kamar</th>
+                <th>Harga / Malam</th>
+                <th>Lantai</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="roomTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <div>🔎</div>
+            <h4>Data tidak ditemukan</h4>
+            <p>Coba ubah kata kunci pencarian atau filter status.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="roomModal">
+    <form method="dialog" class="modal-card" id="roomForm">
+      <button type="button" class="close-btn" id="closeModalBtn" aria-label="Tutup modal">×</button>
+      <div class="modal-header" id="room-form">
+        <span class="eyebrow">Form list</span>
+        <h3 id="modalTitle">Tambah Kamar</h3>
+        <p>Isi data kamar, fasilitas, view, dan catatan pembersihan terakhir.</p>
+      </div>
+
+      <input type="hidden" id="roomId" />
+      <div class="form-grid">
+        <label>
+          No. Kamar
+          <input type="text" id="roomNumber" placeholder="Contoh: 301" required />
+        </label>
+        <label>
+          Tipe Kamar
+          <select id="roomType" required>
+            <option value="Suite">Suite</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Standard">Standard</option>
+          </select>
+        </label>
+        <label>
+          Harga per Malam
+          <input type="number" id="roomPrice" min="100000" step="50000" placeholder="750000" required />
+        </label>
+        <label>
+          Lantai
+          <input type="number" id="roomFloor" min="1" max="50" placeholder="3" required />
+        </label>
+        <label>
+          Status
+          <select id="roomStatus" required>
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Under Maintenance">Under Maintenance</option>
+          </select>
+        </label>
+        <label>
+          View Kamar
+          <select id="roomView" required>
+            <option value="City view">City view</option>
+            <option value="Sea view">Sea view</option>
+            <option value="Garden view">Garden view</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <p class="section-title">Fasilitas Kamar</p>
+        <div class="facility-grid" id="facilityOptions"></div>
+      </div>
+
+      <label class="full-label">
+        Deskripsi View
+        <textarea id="roomDescription" rows="4" placeholder="Contoh: Menghadap laut dengan balkon pribadi dan cahaya matahari pagi." required></textarea>
+      </label>
+
+      <div class="form-grid">
+        <label>
+          Pembersihan Terakhir
+          <input type="date" id="lastCleaned" required />
+        </label>
+        <label>
+          Catatan Housekeeping
+          <input type="text" id="cleaningNote" placeholder="Contoh: Linen diganti, kamar disterilkan" required />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="resetBtn">Reset</button>
+        <button type="submit" class="primary-btn">Simpan Data</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="detailModal">
+    <article class="modal-card detail-card">
+      <button type="button" class="close-btn" id="closeDetailBtn" aria-label="Tutup detail">×</button>
+      <div id="detailContent"></div>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

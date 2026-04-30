@@ -1,0 +1,25 @@
+Gambar realistis pada website ini menggunakan foto dari Wikimedia Commons:
+
+1. standard-room.jpg
+   File: Beston Hotel Palembang - Typical Hotel Room.jpg
+   Author: Firzafp
+   License: CC BY-SA 4.0
+   Source: https://commons.wikimedia.org/wiki/File:Beston_Hotel_Palembang_-_Typical_Hotel_Room.jpg
+
+2. deluxe-room.jpg
+   File: Hotel room interior at hotel Radisson Blu Oulu.jpg
+   Author: JIP
+   License: CC BY-SA 3.0 / GFDL
+   Source: https://commons.wikimedia.org/wiki/File:Hotel_room_interior_at_hotel_Radisson_Blu_Oulu.jpg
+
+3. suite-room.jpg
+   File: Hotel room at Hotel Korpilampi.jpg
+   Author: JIP
+   License: CC BY-SA 4.0 / GFDL
+   Source: https://commons.wikimedia.org/wiki/File:Hotel_room_at_Hotel_Korpilampi.jpg
+
+4. booking-hero.jpg
+   File: Hotel "Diamond". Outdoor Swimming Pool Night Shot - panoramio.jpg
+   Author: Andrew Zorin
+   License: CC BY-SA 3.0
+   Source: https://commons.wikimedia.org/wiki/File:Hotel_%22Diamond%22._Outdoor_Swimming_Pool_Night_Shot_-_panoramio.jpg
